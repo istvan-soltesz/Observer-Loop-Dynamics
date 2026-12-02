@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "methodology": "Observer Loop Dynamics (OLD)",
+  "canonical_preprint_doi": "10.5281/zenodo.24587681",
+  "audit_mode": "pre_construction_synthetic_demo",
+  "llm_arithmetic_allowed": false,
+  "semantic_smoothing_allowed": false,
+  "rfi_record": {
+    "rfi_id": "RFI-SYN-001",
+    "status": "OPEN_HARD_CONFLICT",
+    "severity": "HIGH",
+    "discipline": "fire_protection_and_hvac_penetration",
+    "summary": "Conflict between 2D drawing sheet, unpriced BOQ line item, and fire-safety specification on fire damper rating.",
+    "observer_extractions": {
+      "O1_2d_drawings": {
+        "source_type": "2D_CAD_PDF",
+        "document_ref": "SYN-ARCH-FP-014_RevC",
+        "location_ref": "Grid B4 / Corridor Ceiling Plenum",
+        "extracted_value": "EI90",
+        "confidence": 0.99
+      },
+      "O2_boq_schedule": {
+        "source_type": "UNPRICED_BOQ_TABLE",
+        "document_ref": "SYN-BOQ-HVAC-v4",
+        "line_item_ref": "POS-04.12.08",
+        "extracted_value": "EI60",
+        "confidence": 0.98
+      },
+      "O3_technical_specification": {
+        "source_type": "FIRE_SAFETY_SPEC",
+        "document_ref": "SYN-SPEC-TB-02",
+        "section_ref": "Sec. 3.4.2",
+        "extracted_value": "EI90",
+        "confidence": 0.97
+      }
+    },
+    "python_reconciliation": {
+      "rule_engine": "deterministic_dominance_v1",
+      "arithmetic_averaging_applied": false,
+      "dominant_source_channel": "O3_technical_specification",
+      "conflict_detected": true,
+      "required_action": "Hold installation at Grid B4 until designer and fire consultant confirm EI90 damper specification and update BOQ item POS-04.12.08."
+    }
+  }
+}

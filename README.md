@@ -15,9 +15,9 @@ Large-scale commercial and industrial construction packages routinely span 300�
 
 This repository serves as the open architectural specification and data-schema reference for applying **Observer Loop Dynamics (OLD)** to pre-construction technical audits:
 
-1. **Hermetically Isolated Observer Channels ($O_1, O_2, O_3$):** Multimodal extraction is strictly partitioned across 2D drawings ($O_1$), tabular BOQs/schedules ($O_2$), and written specifications ($O_3$) to prevent cross-channel confirmation bias.
+1. **Hermetically Isolated Observer Channels (<span translate="no">O<sub>1</sub>, O<sub>2</sub>, O<sub>3</sub></span>):** Multimodal extraction is strictly partitioned across 2D drawings (<span translate="no">O<sub>1</sub></span>), tabular BOQs/schedules (<span translate="no">O<sub>2</sub></span>), and written specifications (<span translate="no">O<sub>3</sub></span>) to prevent cross-channel confirmation bias.
 2. **Deterministic Python Cross-Verification (Zero LLM Math):** Language models never calculate quantities, convert units, or resolve discrepancies. Structured extractions are reconciled exclusively via deterministic Python logic.
-3. **Engineering Source Hierarchy ($w_i$) — No Arithmetic Averaging:** While the underlying control-theoretic update equation $R_{t+1} = (1 - \alpha)R_t + \alpha \sum_i w_i O_i(R_t)$ ensures damped fixed-point stability under $(1 - \alpha) + \alpha \sum_i w_i L_i < 1$, in discrete engineering states $w_i$ encodes **strict contractual/technical dominance rules** rather than arithmetic smoothing (e.g., conflicting `R60` and `R90` fire ratings trigger a hard RFI flag rather than averaging to `R75`).
+3. **Engineering Source Hierarchy (<span translate="no">w<sub>i</sub></span>) — No Arithmetic Averaging:** While the underlying control-theoretic update equation <span translate="no">R<sub>t+1</sub> = (1 − α)R<sub>t</sub> + α ∑<sub>i</sub> w<sub>i</sub> O<sub>i</sub>(R<sub>t</sub>)</span> ensures damped fixed-point stability under <span translate="no">(1 − α) + α ∑<sub>i</sub> w<sub>i</sub> L<sub>i</sub> &lt; 1</span>, in discrete engineering states <span translate="no">w<sub>i</sub></span> encodes **strict contractual and technical dominance rules** rather than arithmetic smoothing (for example, conflicting R60 and R90 fire ratings trigger a hard RFI flag rather than an R75 average).
 
 *Note on Repository Scope: This repository publishes the open methodological framework, system architecture, and synthetic RFI output schema. Production Python rule-engines and project-specific hierarchy calibrations are maintained privately, as dominance rules require domain-specific field engineering calibration and licensed engineer sign-off.*
 
@@ -29,7 +29,7 @@ This repository serves as the open architectural specification and data-schema r
 
 Ez a repozitórium az **Observer Loop Dynamics (OLD)** munkáltatótól független, saját kutatásként kidolgozott mérnöki tervaudit-architektúrájának nyílt specifikációs bázisa:
 
-* **Izolált megfigyelési csatornák ($O_1, O_2, O_3$):** A 2D-s tervlapok, az árazatlan költségvetési kiírások (KVT) és a szakági/tűzvédelmi leírások egymástól elzárt adatkinyerő csatornákon futnak át, kizárva a keresztszennyeződést és a megerősítési torzítást.
+* **Izolált megfigyelési csatornák (O<sub>1</sub>, O<sub>2</sub>, O<sub>3</sub>):** A 2D-s tervlapok, az árazatlan költségvetési kiírások (KVT) és a szakági/tűzvédelmi leírások egymástól elzárt adatkinyerő csatornákon futnak át, kizárva a keresztszennyeződést és a megerősítési torzítást.
 * **Determinisztikus Python-ütköztetés:** A nyelvi modell nem számol, nem átlagol és nem hoz szakmai döntést; minden mennyiségi, anyagminőségi és paraméter-összevetést determinisztikus Python-kód végez el.
 * **Szigorú mérnöki forráshierarchia és RFI-kimenet:** Ütközés esetén a rendszer tételes, tervlap- és pozícióhivatkozással ellátott tisztázandó hibalistát (**RFI-jegyzőkönyvet**) állít elő a kivitelezés megkezdése előtt. A módszertan nem helyettesíti a tervezői vagy felelős műszaki vezetői jogosultságot, hanem kivitelezés előtti döntéstámogató védőhálóként működik.
 
